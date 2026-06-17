@@ -1,0 +1,331 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * SAM — Aetheris Prime design system.
+ * 2050 voice-assistant aesthetic: glass + holographic depth.
+ * Tokens defined as raw hex (sRGB) so backdrop-filter / mix-blend / shadow
+ * stacks behave predictably across glass surfaces.
+ */
+
+@theme inline {
+  --radius-sm: 0.25rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+  --radius-3xl: 2.5rem;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-low: var(--surface-low);
+  --color-surface-high: var(--surface-high);
+  --color-surface-glass: var(--surface-glass);
+  --color-on-surface: var(--on-surface);
+  --color-on-surface-variant: var(--on-surface-variant);
+  --color-outline: var(--outline);
+  --color-outline-variant: var(--outline-variant);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-cyan: var(--cyan);
+  --color-cyan-soft: var(--cyan-soft);
+  --color-violet: var(--violet);
+  --color-violet-soft: var(--violet-soft);
+  --color-gold: var(--gold);
+
+  --color-card: var(--surface-low);
+  --color-card-foreground: var(--on-surface);
+  --color-popover: var(--surface-low);
+  --color-popover-foreground: var(--on-surface);
+  --color-secondary: var(--surface-high);
+  --color-secondary-foreground: var(--on-surface);
+  --color-muted: var(--surface-high);
+  --color-muted-foreground: var(--on-surface-variant);
+  --color-accent: var(--cyan);
+  --color-accent-foreground: var(--primary-foreground);
+  --color-destructive: #ff5b5b;
+  --color-destructive-foreground: #1a0203;
+  --color-border: var(--outline-variant);
+  --color-input: var(--surface-high);
+  --color-ring: var(--cyan);
+
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Sora", "Inter", sans-serif;
+  --font-mono: "Geist Mono", "JetBrains Mono", monospace;
+}
+
+:root {
+  --radius: 1rem;
+
+  /* Midnight Foundation */
+  --background: #05070a;
+  --foreground: #e1e2e7;
+
+  --surface: #111417;
+  --surface-low: #0c0e12;
+  --surface-high: #1d2023;
+  --surface-glass: rgba(20, 24, 30, 0.55);
+
+  --on-surface: #e1e2e7;
+  --on-surface-variant: #b9cacb;
+
+  --outline: #849495;
+  --outline-variant: rgba(132, 148, 149, 0.18);
+
+  --primary: #00f2ff;
+  --primary-foreground: #05070a;
+
+  --cyan: #00f2ff;
+  --cyan-soft: #74f5ff;
+  --violet: #8a2be2;
+  --violet-soft: #dcb8ff;
+  --gold: #ffd700;
+
+  --grad-aurora: radial-gradient(
+      80% 60% at 20% 10%,
+      rgba(0, 242, 255, 0.18) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      70% 60% at 90% 20%,
+      rgba(138, 43, 226, 0.22) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      90% 70% at 60% 110%,
+      rgba(0, 105, 111, 0.25) 0%,
+      transparent 60%
+    );
+
+  --grad-orb: radial-gradient(
+    circle at 30% 30%,
+    #74f5ff 0%,
+    #00f2ff 25%,
+    #006a71 55%,
+    #11061f 85%
+  );
+
+  --grad-cyan-border: linear-gradient(
+    135deg,
+    rgba(0, 242, 255, 0.7),
+    rgba(0, 242, 255, 0) 50%,
+    rgba(138, 43, 226, 0.5)
+  );
+}
+
+@layer base {
+  * {
+    border-color: var(--color-outline-variant);
+  }
+
+  html,
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow: hidden;
+    height: 100%;
+    height: 100dvh;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    /* Prevent iOS bounce/overscroll */
+    overscroll-behavior: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #root {
+    height: 100%;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  body {
+    background-image: var(--grad-aurora);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+
+  /* Hide scrollbars globally but allow scrolling */
+  * {
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE/Edge */
+  }
+  *::-webkit-scrollbar {
+    display: none; /* Chrome/Safari/Opera */
+  }
+
+  ::selection {
+    background: rgba(0, 242, 255, 0.3);
+    color: #fff;
+  }
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+@utility font-mono-data {
+  font-family: var(--font-mono);
+  letter-spacing: 0.05em;
+}
+
+@utility label-caps {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+}
+
+/* Translucent card — the primary container.
+   1px gradient border (cyan → transparent → violet) + dark glass fill +
+   inner top/left highlight to simulate light catching the glass edge. */
+@utility glass-card {
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    rgba(29, 32, 35, 0.7),
+    rgba(12, 14, 18, 0.55)
+  );
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-radius: 20px;
+  box-shadow:
+    inset 1px 1px 0 0 rgba(0, 242, 255, 0.18),
+    inset -1px -1px 0 0 rgba(138, 43, 226, 0.08),
+    0 30px 60px -30px rgba(0, 0, 0, 0.8);
+}
+
+@utility glass-card-hover {
+  transition:
+    transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.4s ease;
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      inset 1px 1px 0 0 rgba(0, 242, 255, 0.35),
+      inset -1px -1px 0 0 rgba(138, 43, 226, 0.12),
+      0 0 0 1px rgba(0, 242, 255, 0.08),
+      0 30px 80px -20px rgba(0, 242, 255, 0.12);
+  }
+}
+
+@utility glow-cyan {
+  box-shadow:
+    0 0 0 1px rgba(0, 242, 255, 0.4),
+    0 0 40px 0 rgba(0, 242, 255, 0.25),
+    0 0 80px 0 rgba(0, 242, 255, 0.12);
+}
+
+@utility glow-violet {
+  box-shadow:
+    0 0 0 1px rgba(138, 43, 226, 0.5),
+    0 0 40px 0 rgba(138, 43, 226, 0.25);
+}
+
+@utility holo-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--on-surface);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(0, 242, 255, 0.35);
+  backdrop-filter: blur(12px);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  &:hover {
+    background: linear-gradient(
+      135deg,
+      rgba(0, 242, 255, 0.12),
+      rgba(138, 43, 226, 0.18)
+    );
+    border-color: rgba(0, 242, 255, 0.6);
+  }
+}
+
+@utility divider-light {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(0, 242, 255, 0.25),
+    transparent
+  );
+  border: none;
+}
+
+@keyframes orb-pulse {
+  0%, 100% { transform: scale(1); filter: brightness(1); }
+  50% { transform: scale(1.04); filter: brightness(1.15); }
+}
+@keyframes orb-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes neural-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -20px) scale(1.05); }
+  66% { transform: translate(-20px, 25px) scale(0.97); }
+}
+
+@utility anim-orb-pulse { animation: orb-pulse 3.2s ease-in-out infinite; }
+@utility anim-float { animation: float-y 4s ease-in-out infinite; }
+@utility anim-neural { animation: neural-drift 18s ease-in-out infinite; }
+
+@utility scrollbar-hide {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ─── Responsive / Device-specific fixes ─── */
+
+/* iOS safe area padding for notch/home indicator */
+@supports (padding: max(0px)) {
+  #phone-shell {
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+  }
+}
+
+/* Prevent text size adjustment on orientation change (iOS/Android) */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Prevent pull-to-refresh on mobile */
+body {
+  overscroll-behavior-y: contain;
+}
+
+/* Touch action for better mobile gesture handling */
+#root {
+  touch-action: pan-y;
+}
